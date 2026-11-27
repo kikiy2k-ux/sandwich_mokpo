@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="canopy">
+<title>나만의 감성 샌드위치 레시피 — 그림책 『평범한 식빵』 통합교육 연수</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+KR:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Canopy style tokens (warm cream, loam, canopy green, toasted ochre) */
+  --background: #faf6ef;
+  --surface-container-low: #f0eae0;
+  --surface-container: #e8e0d2;
+  --surface-container-high: #ddd3c2;
+
+  --on-surface: #2a302b;
+  --on-surface-variant: #4a524b;
+
+  --outline: #737872;
+  --outline-variant: #cbc5b8;
+
+  --primary: #366948;
+  --on-primary: #ffffff;
+  --primary-container: #d8efe0;
+  --on-primary-container: #1f4d30;
+  --secondary: #5c635c;
+  --tertiary: #8f5822;
+  --tertiary-container: #f2d4a7;
+  --on-tertiary-container: #5c3208;
+  --error: #b83230;
+  --on-error: #ffffff;
+
+  --data-1: #366948;
+  --data-2: #8f5822;
+  --data-3: #a85438;
+  --data-4: #4b6b78;
+  --data-context: #b5b0a3;
+
+  --font-headline: 'Noto Sans KR', 'Literata', serif;
+  --font-body: 'Noto Sans KR', 'Nunito Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans KR', monospace;
+
+  --rounded: 0.625rem;
+  --rounded-lg: 1rem;
+  --rounded-full: 9999px;
+
+  --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+  --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+  --border-soft: 1px solid rgb(203 197 184 / 0.72);
+  --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.22);
+
+  /* 2. Shared semantic, scale, spacing, and motion tokens */
+  --positive: #2d6a4f;
+  --warning: #9c6218;
+  --focus: #366948;
+
+  --display-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* 3. Sandwich & Topping Illustration Tokens */
+  --surface-card: #fffdf9;
+  --plate-cream: #fcf9f2;
+  --plate-rim: #e5dccb;
+  --plate-shadow: rgb(110 74 34 / 0.16);
+
+  --bread-crust: #b97535;
+  --bread-crust-deep: #8f531d;
+  --bread-crust-highlight: #d89b56;
+  --bread-crumb-plain: #faeccf;
+  --bread-crumb-toast: #f3d79e;
+  --bread-crumb-milk: #fdf4e3;
+  --bread-toast-blush: #e2a556;
+  --bread-pore: #dec08c;
+
+  --egg-white: #fffdf7;
+  --egg-white-shade: #eee3cc;
+  --egg-yolk: #f6b21b;
+  --egg-yolk-shine: #ffe07d;
+  --egg-tint: #fef5dc;
+  --egg-ink: #7a4b04;
+
+  --avo-skin: #385e2a;
+  --avo-flesh: #93c44b;
+  --avo-heart: #d9eb98;
+  --avo-tint: #ebf5dc;
+  --avo-ink: #2c4c1c;
+
+  --tomato-skin: #d93829;
+  --tomato-flesh: #ef6755;
+  --tomato-seed: #fde3a7;
+  --tomato-tint: #fde8e5;
+  --tomato-ink: #8f1d14;
+
+  --cheese-fill: #f6c431;
+  --cheese-edge: #dc9d15;
+  --cheese-hole: #fbe28a;
+  --cheese-tint: #fdf3d1;
+  --cheese-ink: #734a06;
+
+  --salmon-base: #f27c5c;
+  --salmon-stripe: #ffd2c2;
+  --salmon-highlight: #e15c3c;
+  --salmon-tint: #fce9e2;
+  --salmon-ink: #8a2c14;
+
+  --lettuce-outer: #4c9a4a;
+  --lettuce-inner: #86ca6d;
+  --lettuce-vein: #d5f0be;
+  --lettuce-tint: #e3f4df;
+  --lettuce-ink: #205720;
+
+  --jam-base: #b82952;
+  --jam-gloss: #f592ad;
+  --jam-berry: #7d1333;
+  --jam-tint: #fbe6ed;
+  --jam-ink: #7a1435;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+header { position: static !important; }
+button, input, select, textarea {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+.page-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-md) var(--space-2xl);
+  display: grid;
+  gap: var(--space-lg);
+}
+.page-shell * { min-width: 0; }
+
+/* Header */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--border-soft);
+}
+.header-copy {
+  max-width: 62ch;
+  display: grid;
+  gap: var(--space-xs);
+}
+.workshop-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--tertiary);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  width: fit-content;
+}
+.app-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--on-surface);
+}
+.app-subtitle {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: var(--body-size);
+  max-width: 58ch;
+}
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Sound & icon buttons */
+.btn-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: var(--border-soft);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn-sound:hover { background: var(--surface-container); }
+.btn-sound:active { transform: scale(0.97); }
+.btn-sound:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.btn-sound[aria-pressed="false"] {
+  color: var(--on-surface-variant);
+  background: var(--surface-container);
+}
+
+/* Canopy Almanac Step Strip */
+.step-strip {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.step-strip-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+}
+.step-cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+  flex: 1 1 360px;
+}
+.step-cell {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  border: 0;
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.step-cell:hover:not(:disabled) { background: var(--surface-container); transform: translateY(-1px); }
+.step-cell:disabled { opacity: 0.55; cursor: not-allowed; }
+.step-cell:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.step-cell.is-done {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+.step-cell.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-soft);
+}
+.step-num {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+/* Inline status toast */
+.status-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.status-banner.is-visible {
+  display: flex;
+  animation: fadeSlideUp var(--dur-short) var(--ease-out);
+}
+.status-banner.is-warn {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+/* Main View Cards */
+.stage-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: var(--space-lg);
+}
+.stage-card.is-hidden { display: none; }
+
+.section-head {
+  display: grid;
+  gap: var(--space-xs);
+}
+.section-eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--tertiary);
+}
+.section-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--on-surface);
+}
+.section-desc {
+  margin: 0;
+  color: var(--on-surface-variant);
+  max-width: 62ch;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.btn {
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--rounded);
+  border: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--on-primary-container);
+  box-shadow: var(--shadow-soft-hover);
+}
+.btn-secondary {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.btn-warm {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+.btn-warm:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.btn-compact {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.8125rem;
+}
+.touch-hint-wrap {
+  text-align: center;
+}
+.result-toppings-label {
+  margin-bottom: var(--space-xs);
+}
+.history-title-heading {
+  font-size: var(--subhead-size);
+}
+
+/* =========================================================
+   CRITICAL VISUAL LAYER STACKING: SANDWICH CANVAS STAGE
+   Layer 1: Plate (z-index: 1)
+   Layer 2: Bread Base (z-index: 2)
+   Layer 3+: Toppings Container (z-index: 10) & Individual Toppings (z-index: 11..17)
+   ========================================================= */
+.sandwich-stage-wrap {
+  display: grid;
+  place-items: center;
+  background: var(--surface-card);
+  border-radius: var(--rounded-lg);
+  border: var(--border-soft);
+  padding: var(--space-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.sandwich-stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 400 / 340;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.sandwich-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sandwich-plate-layer { z-index: 1; pointer-events: none; }
+.sandwich-bread-layer { z-index: 2; }
+.sandwich-toppings-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.topping-visual-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-20px) scale(0.92);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.topping-visual-layer.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.topping-visual-layer.is-just-added {
+  animation: toppingDropIn 420ms var(--ease-out);
+}
+
+/* Explicit ascending z-indices above the bread slice (z-index: 2) */
+.topping-visual-layer[data-topping="lettuce"] { z-index: 11; }
+.topping-visual-layer[data-topping="cheese"]  { z-index: 12; }
+.topping-visual-layer[data-topping="avocado"] { z-index: 13; }
+.topping-visual-layer[data-topping="tomato"]  { z-index: 14; }
+.topping-visual-layer[data-topping="salmon"]  { z-index: 15; }
+.topping-visual-layer[data-topping="egg"]     { z-index: 16; }
+.topping-visual-layer[data-topping="jam"]     { z-index: 17; }
+
+@keyframes toppingDropIn {
+  0%   { opacity: 0; transform: translateY(-28px) scale(0.86); }
+  65%  { opacity: 1; transform: translateY(3px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeSlideUp {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Step 1: Touch Bread Interaction */
+.step1-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+.bread-touch-btn {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  border-radius: var(--rounded-lg);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.bread-touch-btn:hover { transform: translateY(-2px); }
+.bread-touch-btn:active { transform: scale(0.97); }
+.bread-touch-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+.touch-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-top: var(--space-sm);
+  box-shadow: var(--shadow-soft);
+}
+.bread-touch-btn.is-touched .touch-hint-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.bread-ripple {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 140px;
+  height: 140px;
+  border-radius: var(--rounded-full);
+  border: 3px solid var(--tertiary);
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+.bread-ripple.is-pop {
+  animation: breadRippleAnim 650ms var(--ease-out);
+}
+@keyframes breadRippleAnim {
+  0%   { opacity: 0.85; transform: translate(-50%, -50%) scale(0.45); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
+}
+
+.step1-reflection-panel {
+  display: grid;
+  gap: var(--space-md);
+}
+.bread-variant-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+.field-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.variant-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.variant-pill {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: var(--border-soft);
+  background: var(--surface-card);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.variant-pill:hover { background: var(--surface-container); }
+.variant-pill.is-active {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  box-shadow: inset 0 0 0 2px var(--tertiary);
+}
+.variant-pill:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.affirmation-card {
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  display: grid;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-long) var(--ease-out);
+}
+.affirmation-card.is-leaf-highlight {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.affirmation-quote {
+  margin: 0;
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.affirmation-book-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+/* Step 2: Toppings Layout */
+.step2-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.preview-column {
+  display: grid;
+  gap: var(--space-sm);
+}
+.preview-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.selected-chips-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 36px;
+  align-items: center;
+}
+.selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: var(--rounded-full);
+  border: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.selected-chip:hover { transform: translateY(-1px); }
+.selected-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.empty-chip-hint {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+}
+
+.toppings-picker-column {
+  display: grid;
+  gap: var(--space-sm);
+}
+.toppings-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.toppings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.topping-card-btn {
+  position: relative;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-lg);
+  border: var(--border-soft);
+  background: var(--surface-card);
+  color: var(--on-surface);
+  text-align: left;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.topping-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft-hover);
+}
+.topping-card-btn:active { transform: scale(0.98); }
+.topping-card-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.topping-card-btn.is-selected {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: 0 0 0 2px var(--primary), var(--shadow-soft);
+}
+.topping-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rounded);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.topping-info {
+  display: grid;
+  gap: 2px;
+}
+.topping-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.topping-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.topping-value-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--rounded-full);
+}
+.topping-desc {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--on-surface-variant);
+}
+.topping-card-btn.is-selected .topping-desc {
+  color: var(--on-primary-container);
+  opacity: 0.9;
+}
+.topping-check {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline-variant);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: transparent;
+  background: var(--surface-card);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.topping-card-btn.is-selected .topping-check {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Step 3: Naming Form */
+.step3-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.naming-form {
+  display: grid;
+  gap: var(--space-md);
+}
+.input-group {
+  display: grid;
+  gap: 6px;
+}
+.text-input, .textarea-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--rounded);
+  border: 1.5px solid var(--outline);
+  background: var(--surface-card);
+  color: var(--on-surface);
+  font-size: 1rem;
+  transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.textarea-input {
+  min-height: 82px;
+  resize: vertical;
+}
+.text-input:focus, .textarea-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--focus-glow);
+}
+.field-hint {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+.preset-names-wrap {
+  display: grid;
+  gap: 6px;
+}
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.preset-chip-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--rounded-full);
+  border: var(--border-soft);
+  background: var(--surface-card);
+  color: var(--on-surface);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.preset-chip-btn:hover { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.preset-chip-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Step 4: Final Keepsake Result Card */
+.result-showcase-card {
+  background: var(--surface-card);
+  border-radius: var(--rounded-lg);
+  border: 2px solid var(--tertiary-container);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-soft-hover);
+  display: grid;
+  gap: var(--space-lg);
+}
+.result-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--border-soft);
+  padding-bottom: var(--space-sm);
+}
+.result-badge {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--rounded-full);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+.result-maker-meta {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+.result-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+.result-sandwich-frame {
+  background: var(--background);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  border: var(--border-soft);
+}
+.result-details-col {
+  display: grid;
+  gap: var(--space-md);
+}
+.result-sandwich-name {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--on-surface);
+}
+.result-toppings-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.result-topping-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--rounded-full);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.result-inclusion-box {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-xs);
+}
+.inclusion-headline {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.inclusion-subtext {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.teacher-note-quote {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-left: 4px solid var(--tertiary);
+  background: var(--surface-container-low);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+
+/* Saved Workshop Recipe History */
+.history-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.history-item {
+  background: var(--surface-card);
+  border: var(--border-soft);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.history-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+.history-item:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.history-title {
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.history-values {
+  font-size: 0.8125rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Footer note */
+.app-footer {
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  padding-top: var(--space-sm);
+  border-top: var(--border-soft);
+}
+
+/* Topping color helpers (pure tokens) */
+.tint-egg     { background: var(--egg-tint); color: var(--egg-ink); }
+.tint-avocado { background: var(--avo-tint); color: var(--avo-ink); }
+.tint-tomato  { background: var(--tomato-tint); color: var(--tomato-ink); }
+.tint-cheese  { background: var(--cheese-tint); color: var(--cheese-ink); }
+.tint-salmon  { background: var(--salmon-tint); color: var(--salmon-ink); }
+.tint-lettuce { background: var(--lettuce-tint); color: var(--lettuce-ink); }
+.tint-jam     { background: var(--jam-tint); color: var(--jam-ink); }
+
+/* Responsive mobile-first adjustments */
+@media (max-width: 780px) {
+  .step1-grid,
+  .step2-grid,
+  .step3-grid,
+  .result-main-grid {
+    grid-template-columns: 1fr;
+  }
+  .step2-grid .preview-column {
+    position: sticky;
+    top: var(--space-xs);
+    z-index: 20;
+    background: var(--surface-container-low);
+    padding-bottom: var(--space-xs);
+  }
+  .step2-grid .sandwich-stage-wrap {
+    padding: var(--space-sm);
+  }
+  .step2-grid .sandwich-stage {
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-sm) var(--space-sm) var(--space-xl);
+    gap: var(--space-md);
+  }
+  .stage-card,
+  .result-showcase-card {
+    padding: var(--space-md);
+  }
+  .step-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sandwich-stage {
+    max-width: 300px;
+  }
+  .toppings-grid {
+    grid-template-columns: 1fr;
+  }
+  .btn-row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .btn-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <header class="app-header">
+    <div class="header-copy">
+      <span class="workshop-kicker">그림책 『평범한 식빵』 · 통합교육 교사 연수</span>
+      <h1 class="app-title">나만의 감성 샌드위치 레시피</h1>
+      <p class="app-subtitle">평범하지만 든든한 식빵 위에 선생님의 다양한 매력과 통합교육의 가치를 한 겹씩 정성스럽게 올려보세요.</p>
+    </div>
+    <div class="header-controls">
+      <button type="button" id="sound-toggle-btn" class="btn-sound" aria-pressed="true" onclick="toggleSound()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="sound-toggle-label">효과음 켜짐</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="step-strip" aria-label="샌드위치 만들기 단계">
+    <div class="step-strip-meta">
+      <span id="step-progress-text">STEP 1 / 4</span>
+    </div>
+    <div class="step-cells">
+      <button type="button" class="step-cell is-active" data-step-btn="1" onclick="goToStep(1)">
+        <span class="step-num">01</span><span>식빵 터치</span>
+      </button>
+      <button type="button" class="step-cell" data-step-btn="2" onclick="goToStep(2)">
+        <span class="step-num">02</span><span>토핑 얹기</span>
+      </button>
+      <button type="button" class="step-cell" data-step-btn="3" onclick="goToStep(3)">
+        <span class="step-num">03</span><span>이름 짓기</span>
+      </button>
+      <button type="button" class="step-cell" data-step-btn="4" onclick="goToStep(4)">
+        <span class="step-num">04</span><span>완성 카드</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+    <span id="status-banner-text"></span>
+  </div>
+
+  <!-- STEP 1: 식빵 바탕 터치 -->
+  <section id="step-1" class="stage-card" aria-labelledby="step1-heading">
+    <div class="section-head">
+      <span class="section-eyebrow">STEP 01 · 나의 존재 인정</span>
+      <h2 id="step1-heading" class="section-title">평범한 식빵 바탕을 터치해 주세요</h2>
+      <p class="section-desc">화려해 보이지 않아도 모든 재료의 맛을 품어주는 식빵처럼, 교실 속 선생님의 존재 자체를 먼저 따뜻하게 인정해 봅니다.</p>
+    </div>
+
+    <div class="step1-grid">
+      <div class="sandwich-stage-wrap">
+        <button type="button" id="bread-touch-btn" class="bread-touch-btn" onclick="handleBreadTouch()">
+          <div id="stage-step1" class="sandwich-stage" aria-label="평범한 식빵 바탕"></div>
+          <div id="bread-ripple" class="bread-ripple" aria-hidden="true"></div>
+          <div class="touch-hint-wrap">
+            <span id="touch-hint-pill" class="touch-hint-pill">식빵을 톡! 터치해서 마음 열기</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="step1-reflection-panel">
+        <div class="bread-variant-group">
+          <span class="field-label">오늘 나의 식빵 바탕 굽기 선택</span>
+          <div class="variant-pills" role="group" aria-label="식빵 굽기 스타일">
+            <button type="button" class="variant-pill is-active" data-bread="plain" onclick="setBreadVariant('plain')">담백한 식빵</button>
+            <button type="button" class="variant-pill" data-bread="toast" onclick="setBreadVariant('toast')">노릇한 토스트</button>
+            <button type="button" class="variant-pill" data-bread="milk" onclick="setBreadVariant('milk')">포근한 우유식빵</button>
+          </div>
+        </div>
+
+        <div id="step1-affirmation" class="affirmation-card">
+          <p id="step1-affirmation-quote" class="affirmation-quote">식빵을 터치하면 오늘의 다정한 인사가 열립니다.</p>
+          <p id="step1-affirmation-note" class="affirmation-book-note">그림책 『평범한 식빵』에서 식빵은 자기 자신을 평범하다고 여기지만, 사실은 온갖 재료와 어우러져 세상에서 가장 맛있는 샌드위치를 완성하는 든든한 바탕이 됩니다.</p>
+        </div>
+
+        <div class="btn-row">
+          <span></span>
+          <button type="button" id="btn-to-step2" class="btn btn-primary" onclick="goToStep(2)">
+            <span>이 식빵 위에 토핑 얹기</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: 매력 토핑 얹기 -->
+  <section id="step-2" class="stage-card is-hidden" aria-labelledby="step2-heading">
+    <div class="section-head">
+      <span class="section-eyebrow">STEP 02 · 매력 토핑 얹기</span>
+      <h2 id="step2-heading" class="section-title">식빵 위에 나의 감성과 가치를 올려보세요</h2>
+      <p class="section-desc">원하는 토핑을 누를 때마다 식빵 표면 바로 위에 차곡차곡 얹어집니다. 여러 가지를 함께 올릴수록 다채롭게 어우러져요.</p>
+    </div>
+
+    <div class="step2-grid">
+      <div class="preview-column">
+        <div class="sandwich-stage-wrap">
+          <div id="stage-step2" class="sandwich-stage" aria-label="토핑이 올라간 샌드위치 미리보기"></div>
+        </div>
+        <div class="preview-meta-bar">
+          <span id="topping-count-text">0 / 7 토핑 선택됨</span>
+          <span id="topping-flavor-text">마음에 드는 토핑을 골라주세요</span>
+        </div>
+        <div id="selected-chips-bar" class="selected-chips-bar" aria-live="polite">
+          <span class="empty-chip-hint">아래 카드에서 토핑을 터치하면 식빵 위에 바로 올라갑니다.</span>
+        </div>
+      </div>
+
+      <div class="toppings-picker-column">
+        <div class="toppings-quick-actions">
+          <span class="field-label">7가지 통합교육 매력 토핑</span>
+          <div class="btn-group">
+            <button type="button" class="btn btn-warm btn-compact" onclick="selectAllToppings()">모두 얹기</button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="clearToppings()">비우기</button>
+          </div>
+        </div>
+        <div id="toppings-grid" class="toppings-grid"></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" onclick="goToStep(1)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>식빵 다시 보기</span>
+      </button>
+      <button type="button" id="btn-to-step3" class="btn btn-primary" onclick="goToStep(3)">
+        <span>샌드위치 이름 지으러 가기</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 3: 이름 짓기 -->
+  <section id="step-3" class="stage-card is-hidden" aria-labelledby="step3-heading">
+    <div class="section-head">
+      <span class="section-eyebrow">STEP 03 · 이름과 다짐 담기</span>
+      <h2 id="step3-heading" class="section-title">나만의 감성 샌드위치 이름을 지어주세요</h2>
+      <p class="section-desc">올려놓은 토핑의 조화를 떠올리며, 이 샌드위치에 어울리는 따뜻한 이름을 붙여주세요.</p>
+    </div>
+
+    <div class="step3-grid">
+      <div class="preview-column">
+        <div class="sandwich-stage-wrap">
+          <div id="stage-step3" class="sandwich-stage" aria-label="이름을 지을 샌드위치 모습"></div>
+        </div>
+        <div id="step3-chosen-summary" class="selected-chips-bar"></div>
+      </div>
+
+      <form class="naming-form" onsubmit="return submitSandwichName(event);">
+        <div class="input-group">
+          <label for="sandwich-name-input" class="field-label">나만의 감성 샌드위치 이름 (필수)</label>
+          <input type="text" id="sandwich-name-input" class="text-input" maxlength="36" oninput="updateNamingDraft()" placeholder="예: 다름이 반짝이는 햇살 샌드위치">
+          <span class="field-hint">직접 입력하거나 아래 추천 이름을 눌러 바로 고칠 수 있어요.</span>
+        </div>
+
+        <div class="preset-names-wrap">
+          <span class="field-label">추천 이름 아이디어</span>
+          <div id="preset-name-chips" class="preset-chips"></div>
+        </div>
+
+        <div class="input-group">
+          <label for="teacher-name-input" class="field-label">만든 선생님 / 학급 (선택)</label>
+          <input type="text" id="teacher-name-input" class="text-input" maxlength="24" oninput="updateNamingDraft()" placeholder="예: 김하늘 선생님 · 4학년 2반">
+        </div>
+
+        <div class="input-group">
+          <label for="teacher-note-input" class="field-label">우리 교실에 전하고 싶은 다짐 한 줄 (선택)</label>
+          <textarea id="teacher-note-input" class="textarea-input" maxlength="100" oninput="updateNamingDraft()" placeholder="예: 아이들의 작은 다름을 기다리고 먼저 칭찬해 주는 하루를 만들겠습니다."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="goToStep(2)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>토핑 수정하기</span>
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <span>감성 샌드위치 완성하기</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- STEP 4: 완성 결과 카드 -->
+  <section id="step-4" class="stage-card is-hidden" aria-labelledby="step4-heading">
+    <div class="section-head">
+      <span class="section-eyebrow">STEP 04 · 나의 감성 레시피 카드</span>
+      <h2 id="step4-heading" class="section-title">따뜻한 나만의 샌드위치가 완성되었습니다</h2>
+    </div>
+
+    <article id="result-showcase-card" class="result-showcase-card">
+      <div class="result-card-top">
+        <span class="result-badge">평범한 식빵 × 통합교육 감성 레시피</span>
+        <span id="result-maker-meta" class="result-maker-meta">오늘의 선생님 레시피</span>
+      </div>
+
+      <div class="result-main-grid">
+        <div class="result-sandwich-frame">
+          <div id="stage-step4" class="sandwich-stage" aria-label="완성된 감성 샌드위치"></div>
+        </div>
+
+        <div class="result-details-col">
+          <h3 id="result-sandwich-name" class="result-sandwich-name">다름이 빛나는 감성 샌드위치</h3>
+
+          <div>
+            <span class="field-label result-toppings-label">식빵 위에 담긴 매력 토핑과 가치</span>
+            <ul id="result-toppings-list" class="result-toppings-list"></ul>
+          </div>
+
+          <div class="result-inclusion-box">
+            <p class="inclusion-headline">“평범한 식빵이 훌륭한 바탕이 되어 다채로운 가치를 돋보이게 합니다.”</p>
+            <p id="result-tailored-message" class="inclusion-subtext"></p>
+          </div>
+
+          <blockquote id="result-teacher-note-box" class="teacher-note-quote" style="display:none;"></blockquote>
+        </div>
+      </div>
+    </article>
+
+    <div class="btn-row">
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(2)">토핑 다시 고르기</button>
+        <button type="button" class="btn btn-warm" onclick="startNewSandwich()">새 샌드위치 만들기</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary" onclick="shareOrCopyRecipe()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span>레시피 문구 공유</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="downloadResultCardPng()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>카드 이미지 저장 (PNG)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Saved Workshop Recipes History -->
+  <section id="saved-history-section" class="history-card" style="display:none;" aria-labelledby="history-heading">
+    <div class="btn-row">
+      <div class="section-head">
+        <span class="section-eyebrow">WORKSHOP ARCHIVE</span>
+        <h2 id="history-heading" class="section-title history-title-heading">방금 만든 나의 감성 레시피 기록</h2>
+      </div>
+      <span id="history-count-badge" class="result-badge">0개 저장됨</span>
+    </div>
+    <div id="saved-history-grid" class="history-grid"></div>
+  </section>
+
+  <footer class="app-footer">
+    그림책 『평범한 식빵』 연계 · 보편적 학습설계(UDL)와 포용적 교실 문화를 나누는 통합교육 교사 연수 활동 도구
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+(function () {
+  // Grounded topping catalog matching the exact required names & emotional meanings
+  const TOPPINGS = [
+    {
+      id: `egg`,
+      name: `포근한 달걀`,
+      value: `경청`,
+      desc: `아이의 작은 목소리까지 귀 기울이는 따뜻함`,
+      tintClass: `tint-egg`,
+      order: 6
+    },
+    {
+      id: `avocado`,
+      name: `단단한 아보카도`,
+      value: `기다림`,
+      desc: `저마다의 속도를 믿고 묵묵히 기다려 주는 힘`,
+      tintClass: `tint-avocado`,
+      order: 3
+    },
+    {
+      id: `tomato`,
+      name: `생기있는 토마토`,
+      value: `긍정`,
+      desc: `다름 속에서 가능성과 강점을 먼저 발견하는 시선`,
+      tintClass: `tint-tomato`,
+      order: 4
+    },
+    {
+      id: `cheese`,
+      name: `고소한 치즈`,
+      value: `포용`,
+      desc: `각기 다른 모양과 색을 부드럽게 감싸 안는 마음`,
+      tintClass: `tint-cheese`,
+      order: 2
+    },
+    {
+      id: `salmon`,
+      name: `빛나는 연어`,
+      value: `감성`,
+      desc: `말 너머의 감정과 마음을 세심하게 헤아리는 공감`,
+      tintClass: `tint-salmon`,
+      order: 5
+    },
+    {
+      id: `lettuce`,
+      name: `싱싱한 양상추`,
+      value: `솔선수범`,
+      desc: `먼저 다가가 손을 내밀고 배려를 실천하는 용기`,
+      tintClass: `tint-lettuce`,
+      order: 1
+    },
+    {
+      id: `jam`,
+      name: `달콤한 잼`,
+      value: `칭찬`,
+      desc: `작은 시도와 성장을 발견해 따뜻하게 격려하는 말 한마디`,
+      tintClass: `tint-jam`,
+      order: 7
+    }
+  ];
+
+  const BREAD_VARIANTS = {
+    plain: {
+      label: `담백한 식빵`,
+      crumbVar: `--bread-crumb-plain`,
+      quote: `“나는 그 자체로 소중하고 든든한 바탕입니다.”`,
+      note: `담백한 식빵처럼 꾸밈없는 선생님의 진심이 교실의 가장 믿음직한 토대가 됩니다.`
+    },
+    toast: {
+      label: `노릇한 토스트`,
+      crumbVar: `--bread-crumb-toast`,
+      quote: `“따뜻하게 구워진 온기가 모두를 환하게 맞이합니다.”`,
+      note: `시간과 경험으로 단단하고 노릇해진 선생님의 미소가 아이들에게 포근한 쉼터가 됩니다.`
+    },
+    milk: {
+      label: `포근한 우유식빵`,
+      crumbVar: `--bread-crumb-milk`,
+      quote: `“부드러운 결로 서로 다른 마음을 이어주는 바탕입니다.”`,
+      note: `포근한 우유식빵처럼 유연하고 다정한 시선이 우리 반의 다름을 자연스럽게 감싸줍니다.`
+    }
+  };
+
+  let state = {
+    step: 1,
+    breadTouched: false,
+    breadVariant: `plain`,
+    selectedToppings: [],
+    sandwichName: ``,
+    teacherName: ``,
+    teacherNote: ``,
+    soundEnabled: true,
+    savedRecipes: []
+  };
+
+  let audioCtx = null;
+  let statusTimer = null;
+  let lastAddedToppingId = null;
+
+  function getAudioContext() {
+    if (!state.soundEnabled) return null;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function playTone(freq, duration, type, gainVal, delaySec) {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime + (delaySec || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || `sine`;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal || 0.12, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch (e) {}
+  }
+
+  function playSoftClick() {
+    playTone(520, 0.09, `triangle`, 0.08, 0);
+  }
+
+  function playBreadTouchSound() {
+    playTone(392, 0.22, `sine`, 0.11, 0);
+    playTone(493.88, 0.26, `sine`, 0.1, 0.07);
+    playTone(587.33, 0.34, `triangle`, 0.09, 0.14);
+  }
+
+  function playToppingDropSound(index) {
+    const scale = [440, 493.88, 523.25, 587.33, 659.25, 698.46, 783.99];
+    const freq = scale[index % scale.length];
+    playTone(freq * 0.72, 0.08, `sine`, 0.09, 0);
+    playTone(freq, 0.18, `triangle`, 0.11, 0.05);
+  }
+
+  function playToppingRemoveSound() {
+    playTone(420, 0.08, `sine`, 0.07, 0);
+    playTone(310, 0.12, `sine`, 0.06, 0.04);
+  }
+
+  function playCompletionChime() {
+    const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+    notes.forEach(function (freq, idx) {
+      playTone(freq, 0.48, `sine`, 0.1, idx * 0.08);
+    });
+  }
+
+  function showStatus(msg, isWarn) {
+    const banner = document.getElementById(`status-banner`);
+    const textEl = document.getElementById(`status-banner-text`);
+    if (!banner || !textEl) return;
+    textEl.textContent = msg;
+    banner.classList.toggle(`is-warn`, Boolean(isWarn));
+    banner.classList.add(`is-visible`);
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () {
+      banner.classList.remove(`is-visible`);
+    }, 3400);
+  }
+
+  function persistState() {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      window.notebookAppApi.setAppState({
+        step: state.step,
+        breadTouched: state.breadTouched,
+        breadVariant: state.breadVariant,
+        selectedToppings: state.selectedToppings.slice(),
+        sandwichName: state.sandwichName,
+        teacherName: state.teacherName,
+        teacherNote: state.teacherNote,
+        soundEnabled: state.soundEnabled,
+        savedRecipes: state.savedRecipes.slice(0, 12)
+      }).catch(function () {});
+    }
+  }
+
+  // SVG builders using ONLY CSS custom properties (no inline hex colors in body)
+  function buildPlateSvg() {
+    return `<svg class="sandwich-layer sandwich-plate-layer" viewBox="0 0 400 340" aria-hidden="true">
+      <ellipse cx="200" cy="186" rx="164" ry="132" fill="var(--plate-shadow)"/>
+      <ellipse cx="200" cy="176" rx="162" ry="130" fill="var(--plate-rim)"/>
+      <ellipse cx="200" cy="173" rx="144" ry="113" fill="var(--plate-cream)"/>
+      <ellipse cx="200" cy="173" rx="124" ry="96" fill="none" stroke="var(--plate-rim)" stroke-width="1.5" stroke-dasharray="5 6"/>
+    </svg>`;
+  }
+
+  function buildBreadSvg(variantKey) {
+    const variant = BREAD_VARIANTS[variantKey] || BREAD_VARIANTS.plain;
+    const crumbFill = `var(${variant.crumbVar})`;
+    const toastBlush = variantKey === `toast` ? `0.42` : (variantKey === `plain` ? `0.18` : `0.08`);
+    return `<svg class="sandwich-layer sandwich-bread-layer" viewBox="0 0 400 340" aria-hidden="true">
+      <!-- 3D Bread Crust Base -->
+      <path d="M 92 152 C 82 104, 118 68, 200 68 C 282 68, 318 104, 308 152 L 303 266 C 302 282, 289 292, 272 292 L 128 292 C 111 292, 98 282, 97 266 Z" fill="var(--bread-crust-deep)"/>
+      <!-- Main Crust Rim -->
+      <path d="M 92 140 C 82 92, 118 56, 200 56 C 282 56, 318 92, 308 140 L 303 254 C 302 270, 289 280, 272 280 L 128 280 C 111 280, 98 270, 97 254 Z" fill="var(--bread-crust)"/>
+      <!-- Crust Top Highlight -->
+      <path d="M 105 112 C 116 74, 152 62, 200 62 C 248 62, 284 74, 295 112" fill="none" stroke="var(--bread-crust-highlight)" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+      <!-- Soft Crumb Face (wide open surface for toppings!) -->
+      <path d="M 104 142 C 96 102, 128 70, 200 70 C 272 70, 304 102, 296 142 L 291 250 C 290 262, 281 269, 268 269 L 132 269 C 119 269, 110 262, 109 250 Z" fill="${crumbFill}"/>
+      <!-- Warm Butter/Toast Center Glow -->
+      <ellipse cx="200" cy="176" rx="74" ry="66" fill="var(--bread-toast-blush)" opacity="${toastBlush}"/>
+      <!-- Crumb Pores -->
+      <circle cx="142" cy="126" r="2.6" fill="var(--bread-pore)" opacity="0.7"/>
+      <circle cx="256" cy="134" r="2.2" fill="var(--bread-pore)" opacity="0.65"/>
+      <circle cx="172" cy="158" r="1.8" fill="var(--bread-pore)" opacity="0.55"/>
+      <circle cx="228" cy="236" r="2.4" fill="var(--bread-pore)" opacity="0.65"/>
+      <circle cx="148" cy="242" r="2" fill="var(--bread-pore)" opacity="0.6"/>
+      <circle cx="262" cy="214" r="1.8" fill="var(--bread-pore)" opacity="0.55"/>
+    </svg>`;
+  }
+
+  function buildToppingLayerSvg(toppingId) {
+    if (toppingId === `lettuce`) {
+      return `<svg viewBox="0 0 400 340" aria-hidden="true">
+        <path d="M 116 154 C 102 132, 122 106, 146 114 C 158 94, 194 94, 206 112 C 228 96, 266 104, 272 128 C 294 134, 298 168, 278 184 C 296 206, 284 242, 256 244 C 242 264, 206 264, 192 248 C 170 266, 134 256, 128 232 C 104 226, 100 184, 116 154 Z" fill="var(--lettuce-outer)"/>
+        <path d="M 130 156 C 122 138, 138 118, 158 124 C 170 108, 198 110, 208 124 C 228 112, 254 120, 258 140 C 276 146, 278 174, 262 188 C 274 206, 264 232, 242 234 C 228 248, 202 248, 190 236 C 172 248, 144 240, 140 220 C 120 214, 118 180, 130 156 Z" fill="var(--lettuce-inner)"/>
+        <path d="M 196 238 Q 198 175 186 122 M 196 200 Q 162 184 134 156 M 196 196 Q 232 180 264 156 M 196 220 Q 164 226 142 216" fill="none" stroke="var(--lettuce-vein)" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+      </svg>`;
+    }
+    if (toppingId === `cheese`) {
+      return `<svg viewBox="0 0 400 340" aria-hidden="true">
+        <g transform="rotate(-11 200 176)">
+          <rect x="134" y="114" width="132" height="126" rx="14" fill="var(--cheese-edge)"/>
+          <rect x="134" y="110" width="132" height="124" rx="14" fill="var(--cheese-fill)"/>
+          <circle cx="164" cy="144" r="9" fill="var(--cheese-hole)"/>
+          <circle cx="236" cy="138" r="7" fill="var(--cheese-hole)"/>
+          <circle cx="222" cy="198" r="10" fill="var(--cheese-hole)"/>
+          <circle cx="158" cy="208" r="6" fill="var(--cheese-hole)"/>
+        </g>
+      </svg>`;
+    }
+    if (toppingId === `avocado`) {
+      return `<svg viewBox="0 0 400 340" aria-hidden="true">
+        <g transform="translate(114, 96)">
+          <g transform="rotate(-24 38 44)">
+            <path d="M 10 38 C 12 10, 56 8, 66 36 C 68 44, 58 48, 50 42 C 42 34, 24 34, 18 42 C 14 48, 10 44, 10 38 Z" fill="var(--avo-skin)"/>
+            <path d="M 14 38 C 16 14, 54 12, 62 36 C 54 42, 46 34, 38 34 C 28 34, 20 42, 14 38 Z" fill="var(--avo-flesh)"/>
+            <path d="M 21 35 C 24 20, 48 19, 54 35" fill="none" stroke="var(--avo-heart)" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(22, 10) rotate(-6 38 44)">
+            <path d="M 10 38 C 12 10, 56 8, 66 36 C 68 44, 58 48, 50 42 C 42 34, 24 34, 18 42 C 14 48, 10 44, 10 38 Z" fill="var(--avo-skin)"/>
+            <path d="M 14 38 C 16 14, 54 12, 62 36 C 54 42, 46 34, 38 34 C 28 34, 20 42, 14 38 Z" fill="var(--avo-flesh)"/>
+            <path d="M 21 35 C 24 20, 48 19, 54 35" fill="none" stroke="var(--avo-heart)" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(42, 22) rotate(12 38 44)">
+            <path d="M 10 38 C 12 10, 56 8, 66 36 C 68 44, 58 48, 50 42 C 42 34, 24 34, 18 42 C 14 48, 10 44, 10 38 Z" fill="var(--avo-skin)"/>
+            <path d="M 14 38 C 16 14, 54 12, 62 36 C 54 42, 46 34, 38 34 C 28 34, 20 42, 14 38 Z" fill="var(--avo-flesh)"/>
+            <path d="M 21 35 C 24 20, 48 19, 54 35" fill="none" stroke="var(--avo-heart)" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>`;
+    }
+    if (toppingId === `tomato`) {
+      return `<svg viewBox="0 0 400 340" aria-hidden="true">
+        <!-- Back tomato slice -->
+        <g transform="translate(256, 178)">
+          <circle cx="0" cy="0" r="29" fill="var(--tomato-skin)"/>
+          <circle cx="0" cy="0" r="23" fill="var(--tomato-flesh)"/>
+          <path d="M -4 -4 L -16 -12 M 4 -4 L 16 -12 M -4 4 L -14 14 M 4 4 L 14 14" stroke="var(--tomato-skin)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="-11" cy="-3" r="2" fill="var(--tomato-seed)"/>
+          <circle cx="11" cy="-3" r="2" fill="var(--tomato-seed)"/>
+          <circle cx="0" cy="13" r="2" fill="var(--tomato-seed)"/>
+          <circle cx="0" cy="-13" r="2" fill="var(--tomato-seed)"/>
+        </g>
+        <!-- Front tomato slice -->
+        <g transform="translate(234, 212)">
+          <circle cx="0" cy="0" r="32" fill="var(--tomato-skin)"/>
+          <circle cx="0" cy="0" r="26" fill="var(--tomato-flesh)"/>
+          <path d="M -5 -5 L -18 -13 M 5 -5 L 18 -13 M -5 5 L -16 15 M 5 5 L 16 15" stroke="var(--tomato-skin)" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="-13" cy="-2" r="2.2" fill="var(--tomato-seed)"/>
+          <circle cx="13" cy="-2" r="2.2" fill="var(--tomato-seed)"/>
+          <circle cx="0" cy="14" r="2.2" fill="var(--tomato-seed)"/>
+          <circle cx="0" cy="-14" r="2.2" fill="var(--tomato-seed)"/>
+        </g>
+      </svg>`;
+    }
+    if (toppingId === `salmon`) {
+      return `<svg viewBox="0 0 400 340" aria-hidden="true">
+        <g transform="translate(204, 102)">
+          <path d="M 10 38 C 6 18, 28 4, 52 14 C 74 22, 82 44, 62 56 C 46 66, 18 58, 10 38 Z" fill="var(--salmon-highlight)"/>
+          <path d="M 14 34 C 12 18, 30 8, 50 16 C 68 24, 74 42, 58 52 C 42 60, 20 52, 14 34 Z" fill="var(--salmon-base)"/>
+          <path d="M 22 24 Q 40 20 56 32 M 20 36 Q 38 32 54 44" fill="none" stroke="var(--salmon-stripe)" stroke-width="2.8" stroke-linecap="round"/>
+          <g transform="translate(22, 18) rotate(14 30 28)">
+            <path d="M 4 30 C 4 12, 24 4, 46 12 C 64 18, 68 38, 50 48 C 34 56, 8 48, 4 30 Z" fill="var(--salmon-base)" stroke="var(--salmon-highlight)" stroke-width="2"/>
+            <path d="M 14 22 Q 32 18 48 28 M 14 34 Q 30 30 44 40" fill="none" stroke="var(--salmon-stripe)" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>`;
+    }
+    if (toppingId === `egg`) {
+      return `<svg viewBox="0 0 400 340" aria-hidden="true">
+        <g transform="translate(158, 204)">
+          <path d="M -38 -6 C -42 -28, -20 -42, 2 -38 C 24 -42, 42 -24, 38 -2 C 44 18, 26 38, 4 36 C -18 42, -40 24, -38 -6 Z" fill="var(--egg-white-shade)"/>
+          <path d="M -36 -8 C -40 -29, -19 -41, 2 -37 C 22 -41, 39 -24, 35 -3 C 41 16, 24 34, 3 32 C -17 38, -38 22, -36 -8 Z" fill="var(--egg-white)"/>
+          <circle cx="-1" cy="-2" r="16.5" fill="var(--egg-yolk)"/>
+          <circle cx="-6" cy="-7" r="4.5" fill="var(--egg-yolk-shine)" opacity="0.88"/>
+        </g>
+      </svg>`;
+    }
+    if (toppingId === `jam`) {
+      return `<svg viewBox="0 0 400 340" aria-hidden="true">
+        <path d="M 148 144 C 176 128, 224 134, 212 160 C 200 184, 152 178, 174 202 C 192 222, 236 208, 250 188" fill="none" stroke="var(--jam-base)" stroke-width="9" stroke-linecap="round" opacity="0.88"/>
+        <path d="M 148 144 C 176 128, 224 134, 212 160 C 200 184, 152 178, 174 202 C 192 222, 236 208, 250 188" fill="none" stroke="var(--jam-gloss)" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+        <circle cx="144" cy="156" r="5" fill="var(--jam-base)"/>
+        <circle cx="248" cy="148" r="5.5" fill="var(--jam-berry)"/>
+        <circle cx="204" cy="232" r="5" fill="var(--jam-base)"/>
+        <circle cx="247" cy="147" r="1.8" fill="var(--jam-gloss)"/>
+      </svg>`;
+    }
+    return ``;
+  }
+
+  function buildToppingIconSvg(toppingId) {
+    if (toppingId === `lettuce`) {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 17 C5 11, 10 6, 16 8 C 21 5, 27 9, 26 16 C 28 21, 23 27, 16 25 C 10 27, 5 22, 7 17 Z" fill="var(--lettuce-outer)"/><path d="M10 17 C9 13, 13 10, 17 11 C 20 9, 23 12, 22 17 C 24 20, 20 23, 16 22 C 12 23, 9 20, 10 17 Z" fill="var(--lettuce-inner)"/></svg>`;
+    }
+    if (toppingId === `cheese`) {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="7" width="20" height="18" rx="3" fill="var(--cheese-fill)" stroke="var(--cheese-edge)" stroke-width="1.5"/><circle cx="12" cy="13" r="2.2" fill="var(--cheese-hole)"/><circle cx="20" cy="19" r="2.5" fill="var(--cheese-hole)"/></svg>`;
+    }
+    if (toppingId === `avocado`) {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 21 C8 9, 22 7, 25 19 C 22 22, 18 19, 15 19 C 12 19, 9 22, 7 21 Z" fill="var(--avo-skin)"/><path d="M9 20 C10 11, 20 10, 23 19 C 20 20, 17 18, 15 18 C 13 18, 11 20, 9 20 Z" fill="var(--avo-flesh)"/></svg>`;
+    }
+    if (toppingId === `tomato`) {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="var(--tomato-skin)"/><circle cx="16" cy="16" r="8.5" fill="var(--tomato-flesh)"/><circle cx="12" cy="16" r="1.2" fill="var(--tomato-seed)"/><circle cx="20" cy="16" r="1.2" fill="var(--tomato-seed)"/><circle cx="16" cy="12" r="1.2" fill="var(--tomato-seed)"/><circle cx="16" cy="20" r="1.2" fill="var(--tomato-seed)"/></svg>`;
+    }
+    if (toppingId === `salmon`) {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 18 C6 11, 14 7, 22 10 C 27 12, 28 20, 21 23 C 14 26, 7 23, 6 18 Z" fill="var(--salmon-base)" stroke="var(--salmon-highlight)" stroke-width="1.5"/><path d="M10 15 Q 16 13 22 17 M 10 19 Q 15 18 20 21" fill="none" stroke="var(--salmon-stripe)" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    }
+    if (toppingId === `egg`) {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16 C5 9, 11 5, 17 7 C 23 5, 27 11, 25 17 C 27 23, 21 27, 15 25 C 9 27, 5 22, 6 16 Z" fill="var(--egg-white)" stroke="var(--egg-white-shade)" stroke-width="1.5"/><circle cx="16" cy="16" r="5.5" fill="var(--egg-yolk)"/></svg>`;
+    }
+    if (toppingId === `jam`) {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 12 C13 8, 22 10, 18 16 C 14 21, 22 23, 25 18" fill="none" stroke="var(--jam-base)" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="21" r="2.2" fill="var(--jam-berry)"/><circle cx="23" cy="11" r="2" fill="var(--jam-base)"/></svg>`;
+    }
+    return ``;
+  }
+
+  function renderStageInto(containerId, showToppings) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const toppingsHtml = showToppings
+      ? `<div class="sandwich-toppings-layer">${TOPPINGS.map(function (item) {
+          const isActive = state.selectedToppings.indexOf(item.id) !== -1;
+          const isJustAdded = isActive && lastAddedToppingId === item.id;
+          const cls = `topping-visual-layer${isActive ? ` is-active` : ``}${isJustAdded ? ` is-just-added` : ``}`;
+          return `<div class="${cls}" data-topping="${item.id}">${buildToppingLayerSvg(item.id)}</div>`;
+        }).join(``)}</div>`
+      : ``;
+
+    container.innerHTML = buildPlateSvg() + buildBreadSvg(state.breadVariant) + toppingsHtml;
+  }
+
+  function renderAllStages() {
+    renderStageInto(`stage-step1`, false);
+    renderStageInto(`stage-step2`, true);
+    renderStageInto(`stage-step3`, true);
+    renderStageInto(`stage-step4`, true);
+    lastAddedToppingId = null;
+  }
+
+  function renderStep1UI() {
+    const touchBtn = document.getElementById(`bread-touch-btn`);
+    const hintPill = document.getElementById(`touch-hint-pill`);
+    const affirmBox = document.getElementById(`step1-affirmation`);
+    const quoteEl = document.getElementById(`step1-affirmation-quote`);
+    const noteEl = document.getElementById(`step1-affirmation-note`);
+    const variant = BREAD_VARIANTS[state.breadVariant] || BREAD_VARIANTS.plain;
+
+    const variantBtns = document.querySelectorAll(`.variant-pill`);
+    variantBtns.forEach(function (btn) {
+      btn.classList.toggle(`is-active`, btn.dataset.bread === state.breadVariant);
+    });
+
+    if (touchBtn) touchBtn.classList.toggle(`is-touched`, state.breadTouched);
+    if (hintPill) {
+      hintPill.textContent = state.breadTouched
+        ? `따뜻한 바탕 인정 완료! 다시 터치해 볼까요?`
+        : `식빵을 톡! 터치해서 마음 열기`;
+    }
+    if (affirmBox) affirmBox.classList.toggle(`is-leaf-highlight`, state.breadTouched);
+    if (quoteEl) {
+      quoteEl.textContent = state.breadTouched
+        ? variant.quote
+        : `식빵을 터치하면 오늘의 다정한 인사가 열립니다.`;
+    }
+    if (noteEl) {
+      noteEl.textContent = state.breadTouched
+        ? variant.note
+        : `그림책 『평범한 식빵』에서 식빵은 자기 자신을 평범하다고 여기지만, 사실은 온갖 재료와 어우러져 세상에서 가장 맛있는 샌드위치를 완성하는 든든한 바탕이 됩니다.`;
+    }
+  }
+
+  function getSelectedToppingObjects() {
+    return TOPPINGS.filter(function (t) {
+      return state.selectedToppings.indexOf(t.id) !== -1;
+    });
+  }
+
+  function renderStep2UI() {
+    const grid = document.getElementById(`toppings-grid`);
+    if (grid) {
+      grid.innerHTML = TOPPINGS.map(function (t) {
+        const selected = state.selectedToppings.indexOf(t.id) !== -1;
+        return `<button type="button" class="topping-card-btn${selected ? ` is-selected` : ``}" aria-pressed="${selected}" onclick="toggleTopping('${t.id}')">
+          <span class="topping-icon-box ${t.tintClass}">${buildToppingIconSvg(t.id)}</span>
+          <span class="topping-info">
+            <span class="topping-name-row">
+              <span class="topping-name">${t.name}</span>
+              <span class="topping-value-badge ${t.tintClass}">${t.value}</span>
+            </span>
+            <span class="topping-desc">${t.desc}</span>
+          </span>
+          <span class="topping-check" aria-hidden="true">${selected ? `✓` : ``}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    const chosen = getSelectedToppingObjects();
+    const countText = document.getElementById(`topping-count-text`);
+    const flavorText = document.getElementById(`topping-flavor-text`);
+    const chipsBar = document.getElementById(`selected-chips-bar`);
+
+    if (countText) countText.textContent = `${chosen.length} / ${TOPPINGS.length} 토핑 선택됨`;
+    if (flavorText) {
+      flavorText.textContent = chosen.length > 0
+        ? `${chosen.map(function (c) { return c.value; }).join(` · `)}의 맛`
+        : `마음에 드는 토핑을 골라주세요`;
+    }
+    if (chipsBar) {
+      if (chosen.length === 0) {
+        chipsBar.innerHTML = `<span class="empty-chip-hint">아래 카드에서 토핑을 터치하면 식빵 위에 바로 올라갑니다.</span>`;
+      } else {
+        chipsBar.innerHTML = chosen.map(function (c) {
+          return `<button type="button" class="selected-chip ${c.tintClass}" onclick="toggleTopping('${c.id}')" title="${c.name} 빼기">
+            <span>${c.name} · ${c.value}</span>
+            <span aria-hidden="true">×</span>
+          </button>`;
+        }).join(``);
+      }
+    }
+  }
+
+  function getDynamicPresetNames() {
+    const chosen = getSelectedToppingObjects();
+    const basePresets = [
+      `다름이 어우러진 햇살 샌드위치`,
+      `우리 반 모두를 안아주는 식탁`,
+      `평범함이 빛나는 감성 오픈토스트`,
+      `함께 자라는 다정한 하루 한입`
+    ];
+    if (chosen.length >= 2) {
+      const firstVal = chosen[0].value;
+      const lastVal = chosen[chosen.length - 1].value;
+      basePresets.unshift(`${firstVal}과 ${lastVal}이 반짝이는 샌드위치`);
+    } else if (chosen.length === 1) {
+      basePresets.unshift(`${chosen[0].value} 한 스푼 담은 따뜻한 식빵`);
+    }
+    return basePresets.slice(0, 4);
+  }
+
+  function renderStep3UI() {
+    const summaryEl = document.getElementById(`step3-chosen-summary`);
+    const chosen = getSelectedToppingObjects();
+    if (summaryEl) {
+      if (chosen.length === 0) {
+        summaryEl.innerHTML = `<span class="empty-chip-hint">담백한 식빵만으로도 좋지만, 토핑을 얹으면 더 풍성해져요.</span>`;
+      } else {
+        summaryEl.innerHTML = chosen.map(function (c) {
+          return `<span class="selected-chip ${c.tintClass}">${c.name} · ${c.value}</span>`;
+        }).join(``);
+      }
+    }
+
+    const nameInput = document.getElementById(`sandwich-name-input`);
+    const makerInput = document.getElementById(`teacher-name-input`);
+    const noteInput = document.getElementById(`teacher-note-input`);
+    if (nameInput && nameInput.value !== state.sandwichName) nameInput.value = state.sandwichName;
+    if (makerInput && makerInput.value !== state.teacherName) makerInput.value = state.teacherName;
+    if (noteInput && noteInput.value !== state.teacherNote) noteInput.value = state.teacherNote;
+
+    const presetsWrap = document.getElementById(`preset-name-chips`);
+    if (presetsWrap) {
+      const presets = getDynamicPresetNames();
+      presetsWrap.innerHTML = presets.map(function (title) {
+        const escaped = title.replace(/'/g, `&#39;`);
+        return `<button type="button" class="preset-chip-btn" onclick="applyPresetName('${escaped}')">${title}</button>`;
+      }).join(``);
+    }
+  }
+
+  function renderStep4UI() {
+    const chosen = getSelectedToppingObjects();
+    const titleEl = document.getElementById(`result-sandwich-name`);
+    const makerEl = document.getElementById(`result-maker-meta`);
+    const listEl = document.getElementById(`result-toppings-list`);
+    const tailoredEl = document.getElementById(`result-tailored-message`);
+    const noteBoxEl = document.getElementById(`result-teacher-note-box`);
+
+    const breadLabel = (BREAD_VARIANTS[state.breadVariant] || BREAD_VARIANTS.plain).label;
+    const finalTitle = state.sandwichName.trim() || `다름이 빛나는 감성 샌드위치`;
+    if (titleEl) titleEl.textContent = finalTitle;
+
+    if (makerEl) {
+      makerEl.textContent = state.teacherName.trim()
+        ? `${state.teacherName.trim()} · ${breadLabel}`
+        : `오늘의 선생님 레시피 · ${breadLabel}`;
+    }
+
+    if (listEl) {
+      if (chosen.length === 0) {
+        listEl.innerHTML = `<li class="result-topping-pill tint-egg"><span>${breadLabel} · 있는 그대로의 소중함</span></li>`;
+      } else {
+        listEl.innerHTML = chosen.map(function (c) {
+          return `<li class="result-topping-pill ${c.tintClass}">
+            ${buildToppingIconSvg(c.id)}
+            <span>${c.name} · ${c.value}</span>
+          </li>`;
+        }).join(``);
+      }
+    }
+
+    if (tailoredEl) {
+      if (chosen.length === 0) {
+        tailoredEl.textContent = `있는 그대로의 나 자신과 아이들의 오늘이 만나, 교실의 모든 배움이 따뜻하게 시작됩니다.`;
+      } else {
+        const vals = chosen.map(function (c) { return c.value; }).join(`, `);
+        tailoredEl.textContent = `선생님이 고르신 '${vals}'의 가치가 ${breadLabel} 위에 포근히 어우러져, 모든 학생이 존중받는 통합교실을 만듭니다.`;
+      }
+    }
+
+    if (noteBoxEl) {
+      const trimmedNote = state.teacherNote.trim();
+      if (trimmedNote) {
+        noteBoxEl.style.display = `block`;
+        noteBoxEl.textContent = `“${trimmedNote}”`;
+      } else {
+        noteBoxEl.style.display = `none`;
+      }
+    }
+  }
+
+  function renderHistoryUI() {
+    const section = document.getElementById(`saved-history-section`);
+    const grid = document.getElementById(`saved-history-grid`);
+    const badge = document.getElementById(`history-count-badge`);
+    if (!section || !grid || !badge) return;
+
+    if (!Array.isArray(state.savedRecipes) || state.savedRecipes.length === 0) {
+      section.style.display = `none`;
+      return;
+    }
+
+    section.style.display = `grid`;
+    badge.textContent = `${state.savedRecipes.length}개 저장됨`;
+    grid.innerHTML = state.savedRecipes.map(function (rec, idx) {
+      const valText = (rec.toppings || []).map(function (id) {
+        const found = TOPPINGS.find(function (t) { return t.id === id; });
+        return found ? found.value : ``;
+      }).filter(Boolean).join(` · `) || `담백한 기본 바탕`;
+
+      return `<button type="button" class="history-item" onclick="loadSavedRecipe(${idx})">
+        <span class="history-title">${rec.name}</span>
+        <span class="history-values">${valText}</span>
+      </button>`;
+    }).join(``);
+  }
+
+  function renderNavigationAndPanels() {
+    const stepText = document.getElementById(`step-progress-text`);
+    if (stepText) stepText.textContent = `STEP ${state.step} / 4`;
+
+    const stepBtns = document.querySelectorAll(`.step-cell`);
+    stepBtns.forEach(function (btn) {
+      const btnStep = Number(btn.dataset.stepBtn);
+      btn.classList.toggle(`is-active`, btnStep === state.step);
+      btn.classList.toggle(`is-done`, btnStep < state.step);
+    });
+
+    for (let i = 1; i <= 4; i++) {
+      const sec = document.getElementById(`step-${i}`);
+      if (sec) sec.classList.toggle(`is-hidden`, i !== state.step);
+    }
+
+    const soundBtn = document.getElementById(`sound-toggle-btn`);
+    const soundLbl = document.getElementById(`sound-toggle-label`);
+    if (soundBtn) soundBtn.setAttribute(`aria-pressed`, String(state.soundEnabled));
+    if (soundLbl) soundLbl.textContent = state.soundEnabled ? `효과음 켜짐` : `효과음 꺼짐`;
+  }
+
+  function renderAll() {
+    renderNavigationAndPanels();
+    renderAllStages();
+    renderStep1UI();
+    renderStep2UI();
+    renderStep3UI();
+    renderStep4UI();
+    renderHistoryUI();
+  }
+
+  // Hoisted interactive handlers
+  function toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+    if (state.soundEnabled) playSoftClick();
+    renderNavigationAndPanels();
+    persistState();
+  }
+
+  function handleBreadTouch() {
+    state.breadTouched = true;
+    playBreadTouchSound();
+    const ripple = document.getElementById(`bread-ripple`);
+    if (ripple) {
+      ripple.classList.remove(`is-pop`);
+      void ripple.offsetWidth;
+      ripple.classList.add(`is-pop`);
+    }
+    renderStep1UI();
+    persistState();
+  }
+
+  function setBreadVariant(variantKey) {
+    if (!BREAD_VARIANTS[variantKey]) return;
+    state.breadVariant = variantKey;
+    state.breadTouched = true;
+    playSoftClick();
+    renderAllStages();
+    renderStep1UI();
+    persistState();
+  }
+
+  function toggleTopping(toppingId) {
+    const idx = state.selectedToppings.indexOf(toppingId);
+    if (idx === -1) {
+      state.selectedToppings.push(toppingId);
+      lastAddedToppingId = toppingId;
+      const catalogIdx = TOPPINGS.findIndex(function (t) { return t.id === toppingId; });
+      playToppingDropSound(catalogIdx >= 0 ? catalogIdx : 0);
+    } else {
+      state.selectedToppings.splice(idx, 1);
+      lastAddedToppingId = null;
+      playToppingRemoveSound();
+    }
+    renderAllStages();
+    renderStep2UI();
+    renderStep3UI();
+    renderStep4UI();
+    persistState();
+  }
+
+  function selectAllToppings() {
+    state.selectedToppings = TOPPINGS.map(function (t) { return t.id; });
+    lastAddedToppingId = `jam`;
+    playToppingDropSound(6);
+    renderAllStages();
+    renderStep2UI();
+    renderStep3UI();
+    renderStep4UI();
+    persistState();
+    showStatus(`7가지 매력 토핑을 모두 식빵 위에 올렸어요!`, false);
+  }
+
+  function clearToppings() {
+    if (state.selectedToppings.length === 0) return;
+    state.selectedToppings = [];
+    lastAddedToppingId = null;
+    playToppingRemoveSound();
+    renderAllStages();
+    renderStep2UI();
+    renderStep3UI();
+    renderStep4UI();
+    persistState();
+  }
+
+  function updateNamingDraft() {
+    const nameInput = document.getElementById(`sandwich-name-input`);
+    const makerInput = document.getElementById(`teacher-name-input`);
+    const noteInput = document.getElementById(`teacher-note-input`);
+    if (nameInput) state.sandwichName = nameInput.value;
+    if (makerInput) state.teacherName = makerInput.value;
+    if (noteInput) state.teacherNote = noteInput.value;
+    persistState();
+  }
+
+  function applyPresetName(title) {
+    state.sandwichName = title;
+    const nameInput = document.getElementById(`sandwich-name-input`);
+    if (nameInput) {
+      nameInput.value = title;
+      nameInput.focus();
+    }
+    playSoftClick();
+    persistState();
+  }
+
+  function saveCurrentRecipeToHistory() {
+    const title = state.sandwichName.trim() || `다름이 빛나는 감성 샌드위치`;
+    const entry = {
+      name: title,
+      breadVariant: state.breadVariant,
+      toppings: state.selectedToppings.slice(),
+      teacherName: state.teacherName.trim(),
+      teacherNote: state.teacherNote.trim()
+    };
+    const existsIdx = state.savedRecipes.findIndex(function (r) {
+      return r.name === entry.name && JSON.stringify(r.toppings) === JSON.stringify(entry.toppings);
+    });
+    if (existsIdx === -1) {
+      state.savedRecipes.unshift(entry);
+      if (state.savedRecipes.length > 8) state.savedRecipes.pop();
+    }
+  }
+
+  function submitSandwichName(ev) {
+    if (ev) ev.preventDefault();
+    updateNamingDraft();
+    if (!state.sandwichName.trim()) {
+      const suggestions = getDynamicPresetNames();
+      state.sandwichName = suggestions[0];
+      const nameInput = document.getElementById(`sandwich-name-input`);
+      if (nameInput) nameInput.value = state.sandwichName;
+    }
+    saveCurrentRecipeToHistory();
+    state.step = 4;
+    playCompletionChime();
+    renderAll();
+    persistState();
+    window.scrollTo({ top: 0, behavior: `smooth` });
+    return false;
+  }
+
+  function goToStep(targetStep) {
+    if (targetStep === 2 && !state.breadTouched) {
+      state.breadTouched = true;
+    }
+    if (targetStep === 3 && state.selectedToppings.length === 0) {
+      showStatus(`먼저 1개 이상의 매력 토핑을 식빵 위에 올려보세요!`, true);
+      playSoftClick();
+      if (state.step !== 2) {
+        state.step = 2;
+        renderAll();
+        persistState();
+      }
+      return;
+    }
+    if (targetStep === 4) {
+      if (state.selectedToppings.length === 0) {
+        showStatus(`토핑을 먼저 고른 뒤 완성 카드를 만들어 보세요.`, true);
+        return;
+      }
+      if (!state.sandwichName.trim()) {
+        state.sandwichName = getDynamicPresetNames()[0];
+      }
+      saveCurrentRecipeToHistory();
+      playCompletionChime();
+    } else {
+      playSoftClick();
+    }
+    state.step = targetStep;
+    renderAll();
+    persistState();
+    window.scrollTo({ top: 0, behavior: `smooth` });
+  }
+
+  function loadSavedRecipe(idx) {
+    const rec = state.savedRecipes[idx];
+    if (!rec) return;
+    state.breadTouched = true;
+    state.breadVariant = rec.breadVariant || `plain`;
+    state.selectedToppings = Array.isArray(rec.toppings) ? rec.toppings.slice() : [];
+    state.sandwichName = rec.name || ``;
+    state.teacherName = rec.teacherName || ``;
+    state.teacherNote = rec.teacherNote || ``;
+    state.step = 4;
+    playCompletionChime();
+    renderAll();
+    persistState();
+    showStatus(`저장된 레시피 ‘${state.sandwichName}’을(를) 불러왔어요.`, false);
+    window.scrollTo({ top: 0, behavior: `smooth` });
+  }
+
+  function startNewSandwich() {
+    saveCurrentRecipeToHistory();
+    state.step = 1;
+    state.breadTouched = false;
+    state.selectedToppings = [];
+    state.sandwichName = ``;
+    state.teacherNote = ``;
+    lastAddedToppingId = null;
+    playSoftClick();
+    renderAll();
+    persistState();
+    showStatus(`새로운 감성 샌드위치를 만들어 보세요!`, false);
+    window.scrollTo({ top: 0, behavior: `smooth` });
+  }
+
+  function shareOrCopyRecipe() {
+    const chosen = getSelectedToppingObjects();
+    const title = state.sandwichName.trim() || `다름이 빛나는 감성 샌드위치`;
+    const toppingText = chosen.map(function (c) { return `${c.name}(${c.value})`; }).join(`, `);
+    const shareText = `[나만의 감성 샌드위치 레시피]\n🥪 이름: ${title}\n🥗 토핑: ${toppingText}\n💬 “평범한 식빵이 훌륭한 바탕이 되어 다채로운 가치를 돋보이게 합니다.”${state.teacherNote.trim() ? `\n✏️ 다짐: ${state.teacherNote.trim()}` : ``}`;
+
+    playSoftClick();
+    if (navigator.share) {
+      navigator.share({
+        title: title,
+        text: shareText
+      }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+      navigator.clipboard.writeText(shareText).then(function () {
+        showStatus(`레시피 문구가 클립보드에 복사되었어요!`, false);
+      }).catch(function () {
+        showStatus(`복사 기능을 사용할 수 없는 환경입니다. 화면을 캡처해 공유해 보세요.`, true);
+      });
+    } else {
+      showStatus(`공유할 레시피가 준비되었습니다. PNG 카드 저장도 이용해 보세요!`, false);
+    }
+  }
+
+  function cssToken(name, fallback) {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const chars = Array.from(text);
+    let line = ``;
+    let curY = y;
+    for (let i = 0; i < chars.length; i++) {
+      const testLine = line + chars[i];
+      if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+        ctx.fillText(line, x, curY);
+        line = chars[i];
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function drawSandwichOnCanvas(ctx, offsetX, offsetY, scale) {
+    ctx.save();
+    ctx.translate(offsetX, offsetY);
+    ctx.scale(scale, scale);
+
+    // 1. Plate
+    ctx.fillStyle = cssToken(`--plate-shadow`, `rgba(110,74,34,0.16)`);
+    ctx.beginPath(); ctx.ellipse(200, 186, 164, 132, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = cssToken(`--plate-rim`, `#e5dccb`);
+    ctx.beginPath(); ctx.ellipse(200, 176, 162, 130, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = cssToken(`--plate-cream`, `#fcf9f2`);
+    ctx.beginPath(); ctx.ellipse(200, 173, 144, 113, 0, 0, Math.PI * 2); ctx.fill();
+
+    // 2. Bread Slice (Crust + Crumb)
+    function traceBread(dy, inset) {
+      ctx.beginPath();
+      ctx.moveTo(92 + inset, 140 + dy);
+      ctx.bezierCurveTo(82 + inset, 92 + dy, 118 + inset, 56 + dy + inset * 0.5, 200, 56 + dy + inset * 0.5);
+      ctx.bezierCurveTo(282 - inset, 56 + dy + inset * 0.5, 318 - inset, 92 + dy, 308 - inset, 140 + dy);
+      ctx.lineTo(303 - inset, 254 + dy - inset * 0.5);
+      ctx.quadraticCurveTo(302 - inset, 280 + dy - inset, 272 - inset, 280 + dy - inset);
+      ctx.lineTo(128 + inset, 280 + dy - inset);
+      ctx.quadraticCurveTo(98 + inset, 280 + dy - inset, 97 + inset, 254 + dy - inset * 0.5);
+      ctx.closePath();
+    }
+
+    ctx.fillStyle = cssToken(`--bread-crust-deep`, `#8f531d`);
+    traceBread(12, 0); ctx.fill();
+
+    ctx.fillStyle = cssToken(`--bread-crust`, `#b97535`);
+    traceBread(0, 0); ctx.fill();
+
+    const breadMeta = BREAD_VARIANTS[state.breadVariant] || BREAD_VARIANTS.plain;
+    ctx.fillStyle = cssToken(breadMeta.crumbVar, `#faeccf`);
+    traceBread(2, 12); ctx.fill();
+
+    // 3. Toppings strictly ON TOP of bread
+    const chosenIds = state.selectedToppings;
+    if (chosenIds.indexOf(`lettuce`) !== -1) {
+      ctx.fillStyle = cssToken(`--lettuce-outer`, `#4c9a4a`);
+      ctx.beginPath();
+      ctx.ellipse(200, 180, 92, 74, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cssToken(`--lettuce-inner`, `#86ca6d`);
+      ctx.beginPath();
+      ctx.ellipse(200, 178, 76, 60, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (chosenIds.indexOf(`cheese`) !== -1) {
+      ctx.save();
+      ctx.translate(200, 176);
+      ctx.rotate(-0.19);
+      ctx.fillStyle = cssToken(`--cheese-edge`, `#dc9d15`);
+      drawRoundedRect(ctx, -66, -60, 132, 124, 14); ctx.fill();
+      ctx.fillStyle = cssToken(`--cheese-fill`, `#f6c431`);
+      drawRoundedRect(ctx, -66, -64, 132, 124, 14); ctx.fill();
+      ctx.fillStyle = cssToken(`--cheese-hole`, `#fbe28a`);
+      ctx.beginPath(); ctx.arc(-36, -30, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(36, -36, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(22, 22, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    if (chosenIds.indexOf(`avocado`) !== -1) {
+      const avoOffsets = [
+        { x: 146, y: 136, rot: -0.4 },
+        { x: 168, y: 146, rot: -0.1 },
+        { x: 188, y: 158, rot: 0.2 }
+      ];
+      avoOffsets.forEach(function (a) {
+        ctx.save();
+        ctx.translate(a.x, a.y);
+        ctx.rotate(a.rot);
+        ctx.fillStyle = cssToken(`--avo-skin`, `#385e2a`);
+        ctx.beginPath(); ctx.arc(0, 0, 26, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = cssToken(`--avo-flesh`, `#93c44b`);
+        ctx.beginPath(); ctx.arc(0, 0, 22, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = cssToken(`--avo-heart`, `#d9eb98`);
+        ctx.beginPath(); ctx.arc(0, 0, 12, Math.PI, 0); ctx.fill();
+        ctx.restore();
+      });
+    }
+    if (chosenIds.indexOf(`tomato`) !== -1) {
+      [
+        { x: 256, y: 178, r: 29 },
+        { x: 234, y: 212, r: 32 }
+      ].forEach(function (tm) {
+        ctx.fillStyle = cssToken(`--tomato-skin`, `#d93829`);
+        ctx.beginPath(); ctx.arc(tm.x, tm.y, tm.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = cssToken(`--tomato-flesh`, `#ef6755`);
+        ctx.beginPath(); ctx.arc(tm.x, tm.y, tm.r - 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = cssToken(`--tomato-seed`, `#fde3a7`);
+        ctx.beginPath(); ctx.arc(tm.x - 11, tm.y, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(tm.x + 11, tm.y, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(tm.x, tm.y - 11, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(tm.x, tm.y + 11, 2, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    if (chosenIds.indexOf(`salmon`) !== -1) {
+      [
+        { x: 242, y: 132, rot: 0.1 },
+        { x: 262, y: 150, rot: 0.35 }
+      ].forEach(function (sm) {
+        ctx.save();
+        ctx.translate(sm.x, sm.y);
+        ctx.rotate(sm.rot);
+        ctx.fillStyle = cssToken(`--salmon-base`, `#f27c5c`);
+        ctx.strokeStyle = cssToken(`--salmon-highlight`, `#e15c3c`);
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 0, 28, 19, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = cssToken(`--salmon-stripe`, `#ffd2c2`);
+        ctx.beginPath(); ctx.moveTo(-16, -4); ctx.quadraticCurveTo(0, -10, 16, -2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-14, 6); ctx.quadraticCurveTo(0, 0, 14, 8); ctx.stroke();
+        ctx.restore();
+      });
+    }
+    if (chosenIds.indexOf(`egg`) !== -1) {
+      ctx.save();
+      ctx.translate(158, 204);
+      ctx.fillStyle = cssToken(`--egg-white`, `#fffdf7`);
+      ctx.strokeStyle = cssToken(`--egg-white-shade`, `#eee3cc`);
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(0, 0, 38, 34, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = cssToken(`--egg-yolk`, `#f6b21b`);
+      ctx.beginPath(); ctx.arc(-1, -2, 16.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = cssToken(`--egg-yolk-shine`, `#ffe07d`);
+      ctx.beginPath(); ctx.arc(-6, -7, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    if (chosenIds.indexOf(`jam`) !== -1) {
+      ctx.save();
+      ctx.strokeStyle = cssToken(`--jam-base`, `#b82952`);
+      ctx.lineWidth = 9;
+      ctx.lineCap = `round`;
+      ctx.beginPath();
+      ctx.moveTo(148, 144);
+      ctx.bezierCurveTo(176, 128, 224, 134, 212, 160);
+      ctx.bezierCurveTo(200, 184, 152, 178, 174, 202);
+      ctx.bezierCurveTo(192, 222, 236, 208, 250, 188);
+      ctx.stroke();
+      ctx.strokeStyle = cssToken(`--jam-gloss`, `#f592ad`);
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = cssToken(`--jam-berry`, `#7d1333`);
+      ctx.beginPath(); ctx.arc(144, 156, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(248, 148, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(204, 232, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function downloadResultCardPng() {
+    playSoftClick();
+    const canvas = document.createElement(`canvas`);
+    canvas.width = 900;
+    canvas.height = 1140;
+    const ctx = canvas.getContext(`2d`);
+    if (!ctx) {
+      showStatus(`이미지 생성을 지원하지 않는 브라우저입니다.`, true);
+      return;
+    }
+
+    // Background & card frame
+    ctx.fillStyle = cssToken(`--background`, `#faf6ef`);
+    ctx.fillRect(0, 0, 900, 1140);
+
+    ctx.fillStyle = cssToken(`--surface-card`, `#fffdf9`);
+    ctx.strokeStyle = cssToken(`--tertiary-container`, `#f2d4a7`);
+    ctx.lineWidth = 4;
+    drawRoundedRect(ctx, 36, 36, 828, 1068, 28);
+    ctx.fill();
+    ctx.stroke();
+
+    // Header badge
+    ctx.fillStyle = cssToken(`--tertiary-container`, `#f2d4a7`);
+    drawRoundedRect(ctx, 72, 72, 340, 42, 21);
+    ctx.fill();
+    ctx.fillStyle = cssToken(`--on-tertiary-container`, `#5c3208`);
+    ctx.font = `700 19px 'Noto Sans KR', sans-serif`;
+    ctx.fillText(`그림책 『평범한 식빵』 통합교육 연수`, 96, 100);
+
+    if (state.teacherName.trim()) {
+      ctx.fillStyle = cssToken(`--on-surface-variant`, `#4a524b`);
+      ctx.font = `600 20px 'Noto Sans KR', sans-serif`;
+      ctx.textAlign = `right`;
+      ctx.fillText(state.teacherName.trim(), 826, 100);
+      ctx.textAlign = `left`;
+    }
+
+    // Sandwich illustration area
+    ctx.fillStyle = cssToken(`--background`, `#faf6ef`);
+    drawRoundedRect(ctx, 72, 138, 756, 410, 22);
+    ctx.fill();
+    drawSandwichOnCanvas(ctx, 220, 146, 1.15);
+
+    // Custom Sandwich Title
+    const finalTitle = state.sandwichName.trim() || `다름이 빛나는 감성 샌드위치`;
+    ctx.fillStyle = cssToken(`--on-surface`, `#2a302b`);
+    ctx.font = `700 38px 'Noto Sans KR', sans-serif`;
+    let curY = wrapCanvasText(ctx, finalTitle, 76, 610, 748, 48);
+
+    // Toppings list pills
+    curY += 12;
+    const chosen = getSelectedToppingObjects();
+    let pillX = 76;
+    ctx.font = `700 20px 'Noto Sans KR', sans-serif`;
+    chosen.forEach(function (c) {
+      const label = `${c.name} · ${c.value}`;
+      const w = ctx.measureText(label).width + 36;
+      if (pillX + w > 824) {
+        pillX = 76;
+        curY += 48;
+      }
+      ctx.fillStyle = cssToken(`--surface-container-low`, `#f0eae0`);
+      drawRoundedRect(ctx, pillX, curY, w, 38, 19);
+      ctx.fill();
+      ctx.fillStyle = cssToken(`--on-surface`, `#2a302b`);
+      ctx.fillText(label, pillX + 18, curY + 26);
+      pillX += w + 12;
+    });
+
+    curY += 72;
+    // Inclusion Message Highlight Box
+    ctx.fillStyle = cssToken(`--primary-container`, `#d8efe0`);
+    drawRoundedRect(ctx, 72, curY, 756, 152, 20);
+    ctx.fill();
+
+    ctx.fillStyle = cssToken(`--on-primary-container`, `#1f4d30`);
+    ctx.font = `700 24px 'Noto Sans KR', sans-serif`;
+    let boxY = wrapCanvasText(ctx, `“평범한 식빵이 훌륭한 바탕이 되어 다채로운 가치를 돋보이게 합니다.”`, 102, curY + 46, 696, 34);
+    ctx.font = `500 19px 'Noto Sans KR', sans-serif`;
+    const valList = chosen.map(function (c) { return c.value; }).join(`, `);
+    const subMsg = valList
+      ? `선생님의 ‘${valList}’ 가치가 어우러져 모두가 빛나는 통합교실을 만듭니다.`
+      : `있는 그대로 소중한 선생님의 존재가 교실의 따뜻한 시작이 됩니다.`;
+    wrapCanvasText(ctx, subMsg, 102, boxY + 8, 696, 28);
+
+    if (state.teacherNote.trim()) {
+      curY += 176;
+      ctx.fillStyle = cssToken(`--on-surface-variant`, `#4a524b`);
+      ctx.font = `600 20px 'Noto Sans KR', sans-serif`;
+      wrapCanvasText(ctx, `다짐: “${state.teacherNote.trim()}”`, 84, curY + 24, 732, 30);
+    }
+
+    const safeFileName = `감성샌드위치_${finalTitle.replace(/[^가-힣a-zA-Z0-9_-]/g, `_`)}.png`;
+    try {
+      const dataUrl = canvas.toDataURL(`image/png`);
+      const base64 = dataUrl.split(`,`)[1] || ``;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: `image/png`,
+          encoding: `base64`,
+          filename: safeFileName
+        });
+        showStatus(`감성 샌드위치 카드 이미지가 저장되었습니다!`, false);
+      } else {
+        const link = document.createElement(`a`);
+        link.href = dataUrl;
+        link.download = safeFileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showStatus(`감성 샌드위치 카드 이미지가 다운로드되었습니다!`, false);
+      }
+    } catch (e) {
+      showStatus(`이미지 저장 중 오류가 발생했습니다. 화면 캡처를 이용해 주세요.`, true);
+    }
+  }
+
+  // Expose hoisted functions to window for inline HTML handlers
+  window.toggleSound = toggleSound;
+  window.handleBreadTouch = handleBreadTouch;
+  window.setBreadVariant = setBreadVariant;
+  window.toggleTopping = toggleTopping;
+  window.selectAllToppings = selectAllToppings;
+  window.clearToppings = clearToppings;
+  window.updateNamingDraft = updateNamingDraft;
+  window.applyPresetName = applyPresetName;
+  window.submitSandwichName = submitSandwichName;
+  window.goToStep = goToStep;
+  window.loadSavedRecipe = loadSavedRecipe;
+  window.startNewSandwich = startNewSandwich;
+  window.shareOrCopyRecipe = shareOrCopyRecipe;
+  window.downloadResultCardPng = downloadResultCardPng;
+
+  async function initApp() {
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          if (typeof saved.step === `number` && saved.step >= 1 && saved.step <= 4) state.step = saved.step;
+          if (typeof saved.breadTouched === `boolean`) state.breadTouched = saved.breadTouched;
+          if (typeof saved.breadVariant === `string` && BREAD_VARIANTS[saved.breadVariant]) state.breadVariant = saved.breadVariant;
+          if (Array.isArray(saved.selectedToppings)) state.selectedToppings = saved.selectedToppings;
+          if (typeof saved.sandwichName === `string`) state.sandwichName = saved.sandwichName;
+          if (typeof saved.teacherName === `string`) state.teacherName = saved.teacherName;
+          if (typeof saved.teacherNote === `string`) state.teacherNote = saved.teacherNote;
+          if (typeof saved.soundEnabled === `boolean`) state.soundEnabled = saved.soundEnabled;
+          if (Array.isArray(saved.savedRecipes)) state.savedRecipes = saved.savedRecipes;
+        }
+      }
+    } catch (e) {}
+
+    renderAll();
+
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  }
+
+  document.addEventListener(`DOMContentLoaded`, initApp);
+})();
+</script>
+</body>
+</html>
